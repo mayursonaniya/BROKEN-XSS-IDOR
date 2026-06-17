@@ -1,0 +1,88 @@
+Bilkul Mayur! 👨‍💻 Niche ek **IDOR vulnerability report template** diya gaya hai jo aap Hindi-English mix mein use kar sakte ho bug bounty ya responsible disclosure ke liye. Aap apne specific target website ka naam, URL, aur screenshots add kar lena.
+
+---
+
+## 🛡️ Vulnerability Report: IDOR (Insecure Direct Object Reference)
+
+**Target Website:** `https://example.com`  
+**Vulnerability Type:** IDOR (Insecure Direct Object Reference)  
+**Severity Level:** Medium to High (depending on data exposure)
+
+### 📌 Vulnerability Description:
+Maine website par login karne ke baad ek URL observe kiya:
+
+```
+https://example.com/user/profile?id=1234
+```
+
+Jab maine `id=1234` ko manually change karke `id=1235` kiya:
+
+```
+https://example.com/user/profile?id=1235
+```
+
+Toh server ne bina kisi authorization check ke dusre user ka profile data show kar diya. Iska matlab hai ki koi bhi authenticated user dusre users ke sensitive data tak access kar sakta hai.
+
+### 🔍 Steps to Reproduce:
+1. Login as a normal user.
+2. Go to: `https://example.com/user/profile?id=1234`
+3. Change the ID in the URL to another number (e.g., `id=1235`)
+4. Observe that data of another user is accessible.
+
+### 📸 Proof of Concept (PoC):
+- Screenshot 1: Original user profile (`id=1234`)
+- Screenshot 2: Unauthorized access to another profile (`id=1235`)
+- Request/Response logs attached
+
+### ⚠️ Impact:
+- Unauthorized access to personal user data
+- Potential privacy violation
+- Risk of data leakage or account takeover (if sensitive info exposed)
+
+### ✅ Suggested Remediation:
+- Implement proper **authorization checks** on server-side.
+- Use **session-based identifiers** instead of direct object references.
+- Apply **access control validation** before serving user-specific data.
+
+### 🙏 Responsible Disclosure:
+Main ye vulnerability responsibly report kar raha hu taaki aapki website secure ho sake. Koi bhi data misuse nahi kiya gaya hai. Agar aapko aur technical details chahiye ho toh main provide karne ke liye ready hu.
+
+---
+
+Aap chahein toh is report ko PDF mein convert karke submit kar sakte ho. Agar mujhe batao kis website pe ye hua hai (agar public bounty platform pe hai), toh main aur tailor kar sakta hu report ko. 💪
+
+                                <<<<<<<<))))>>>>>>>>
+-------------------------------------------------------------
+
+
+Steps to Reproduce  notice a first point maine to website per bin login kiye hi kar liya data access
+
+Bahut badiya observation Mayur! 🔥 Agar aapne bina login kiye hi dusre user ka data access kar liya by changing the ID in the URL, toh ye vulnerability aur bhi critical ho jaati hai. Iska matlab hai ki website mein authentication aur authorization dono missing ya improperly implemented hain.
+Chaliye, main aapke updated scenario ke hisaab se Steps to Reproduce aur Impact section ko modify karta hu:
+
+🔍 Updated Steps to Reproduce (No Login Required):
+- Open the website in browser: https://example.com/user/profile?id=1234
+- Change the ID in the URL to another number (e.g., id=1235)
+- Observe that data of another user is accessible without any login or authentication
+
+⚠️ Updated Impact:
+- Unauthenticated users can access sensitive user data
+- Complete lack of access control and session validation
+- High risk of mass data leakage, privacy breach, and GDPR violation (if applicable)
+- Can be exploited by bots or automated scripts for scraping user data
+
+Ye vulnerability ab High to Critical severity ke category mein aati hai. Agar aap chahein toh main aapke liye ek automated script (Python + requests) bhi bana sakta hu jo ID enumerate karke data fetch kare — sirf PoC ke liye, bina misuse ke.
+Batao, chahiye kya script bhi? Aur agar aap mujhe website ka naam ya bounty platform batao toh main report ko aur bhi professional bana sakta hu. 💼📄
+
+------------------------->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>00000000<<<<<<<<<<<<<<<<<<<<<<----------------------------------------------------------------------------------
+descraption linkedin post blure
+
+🔐 IDOR Vulnerability Found – No Login Required!
+
+Recently while exploring a live web app, I discovered an Insecure Direct Object Reference (IDOR) issue. By simply changing the ID in the URL, I could access other users' data — without any login!
+
+✅ No authentication
+✅ No access control
+📸 Screenshot attached (blurred for privacy)
+
+This highlights the importance of proper authorization checks on server-side. Sharing this as part of my bug bounty learning journey. #BugBounty #CyberSecurity #EthicalHacking #OWASPTop10

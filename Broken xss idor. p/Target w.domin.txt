@@ -1,0 +1,94 @@
+examples.insecure.chefsecure.com 
+
+examples/paywall-bypass
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------^^^^^^^^^^^^^^^^^^^^^------------------------------------------------------------
+
+iska post descrption app likho
+
+
+Zaroor Mayur! 🔥 Niche ek **LinkedIn post description** diya gaya hai jo aap directly use kar sakte ho — Hindi-English mix mein, professional tone ke saath, aur responsibly crafted. Aap apne screenshot ke saath isko post kar sakte ho:
+
+---
+
+### 📝 LinkedIn Post Description (Copy-Paste Ready):
+
+🔍 **IDOR Vulnerability Found – No Login Required!**
+
+Aaj ek interesting vulnerability spot ki — bina login kiye hi user data access ho gaya by simply changing the ID in the URL. Yeh classic **IDOR (Insecure Direct Object Reference)** issue hai, jo OWASP Top 10 mein aata hai.
+
+✅ No authentication required  
+✅ No access control implemented  
+📸 Screenshot attached (blurred for privacy)
+
+**Kya seekha?**  
+Web applications mein sirf authentication nahi, proper **authorization checks** bhi hona zaroori hai. Agar server blindly user ID accept karta hai, toh koi bhi attacker dusre users ka data access kar sakta hai — even without login.
+
+Main isko responsibly report kar raha hoon, aur yeh post sirf **educational purpose** ke liye hai. Bug bounty journey mein aise real-world examples se kaafi kuch seekhne ko milta hai.
+
+🛡️ Stay ethical. Stay curious.  
+#BugBounty #CyberSecurity #EthicalHacking #IDOR #OWASPTop10 #LearningByDoing #Infosec #MayurHacks
+
+---
+
+Aap chahein toh apna naam ya handle bhi hashtag mein daal sakte ho jaise `#MayurCyberJourney` — personal branding ke liye. Agar aap mujhe screenshot bhejna chahein review ke liye, toh main aur polish kar sakta hu post ko.
+
+Ready to make some noise on LinkedIn? 😎
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+         
+
+ek target domin per burp suite me mene  data capture kiya ues ke bad sand to repeter per ja kar data ko modification kiya fir mene (sec-fetch-user: ?1 ) ki jagha (sec-fetch-user: ?2) likh diya likh ne ke bad bhi muje { 200k ok mila}data me modification huwa ]] apko kya lagta he
+
+Mayur, tumne jo Burp Suite project kiya hai usme ek important observation hai 👌
+Tumne request ko intercept karke header modification kiya ( → ) aur phir bhi server ne 200 OK response diya.
+Iska Matlab Kya Hai?
+• 	Server validation weak hai: Agar header values change karne par bhi server “OK” return kar raha hai, iska matlab hai ki wo header ko properly validate nahi kar raha.
+• 	Security risk: Malicious user headers manipulate karke server ko confuse kar sakta hai, aur agar koi critical parameter ho (jaise role, privilege, token), to exploitation possible ho sakta hai.
+• 	Burp Suite ka strength: Ye tumhe dikhata hai ki request/response cycle me headers aur parameters ko modify karke vulnerabilities detect ki ja sakti hain.
+Recruiter ke liye Project Insight
+• 	Tumne interception + modification + analysis ka full cycle demonstrate kiya.
+• 	Ye ek penetration testing skill ka proof hai: tum sirf capture nahi karte, balki actively test karte ho ki server ka behavior modification par kaisa hai.
+• 	Resume-ready line:
+“Performed HTTP header manipulation using Burp Suite Repeater. Identified weak validation where modified headers still returned 200 OK, highlighting potential security gaps in request handling.”
+Next Step (Agar tum ise aur strong banana chaho)
+• 	Alag-alag headers test karo (User-Agent, Referer, Cookies).
+• 	Dekho kya server unhe ignore karta hai ya unke basis par decision leta hai.
+• 	Agar koi sensitive parameter modify karne par bhi 200 OK milta hai, to ye Insecure Direct Object Reference (IDOR) ya Improper Input Validation ka case ban sakta hai.
+👉 Ye project recruiters ko dikhata hai ki tum Burp Suite ke Repeater tool se active testing kar sakte ho aur server-side weaknesses identify karte ho.
+Kya tum chahte ho main tumhare liye ek structured project write-up bana du (Objective → Method → Finding → Security Impact → Recommendation) jo tum apne resume/project report me directly use kar sako?
+
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Acha wireshark se jo packet capture huwe {target machine ke port 22 ssh or 21 ftp login kiya packet or }  { ek secure website ke packet port 22 /21 capture karu} or un dono me diffrence unko analaiz kar ke explan kar do
+
+
+Bahut accha point raise kiya Mayur 👏 Tumne Wireshark se **Metasploitable2 ke port 21 (FTP) aur 22 (SSH)** traffic capture kiya, aur phir ek **secure website ke packets** capture kiye. Dono ka difference samajhna ek analyst ke liye bahut important hai.  
+
+### Difference Analysis: FTP vs SSH (Unsecure vs Secure Traffic)
+
+| Feature | FTP (Port 21) – Unsecure | SSH (Port 22) – Secure |
+|---------|--------------------------|-------------------------|
+| **Protocol Type** | Plain-text communication | Encrypted communication |
+| **Credentials Visibility** | Username & password visible in Wireshark | Credentials hidden (encrypted) |
+| **Data Content** | File names, commands, messages readable | Only encrypted blobs visible |
+| **Security Risk** | High – attacker can sniff and steal data | Low – attacker sees packets but cannot read content |
+| **Wireshark Capture** | Packets show clear-text login attempts | Packets show TLS/SSH handshake + encrypted payload |
+| **Use Case** | Legacy systems, insecure transfers | Secure remote login, modern standard |
+
+### Tumhare Capture ka Matlab
+- **FTP packets**: Wireshark me tumhe `USER` aur `PASS` commands ke saath credentials clear text me mil gaye honge. Ye ek vulnerability proof hai.  
+- **SSH packets**: Wireshark ne packets capture kiye honge, lekin andar ka data scrambled/encrypted tha. Tumhe sirf handshake aur encrypted payload dikhai diya hoga, credentials nahi.  
+
+### Analyst ke liye Insight
+- Wireshark **har packet capture karta hai**, chahe secure ho ya insecure.  
+- Difference ye hai ki **unencrypted protocols (FTP, HTTP)** tumhe sensitive data directly dikhate hain, jabki **encrypted protocols (SSH, HTTPS)** tumhe sirf scrambled data dikhate hain.  
+- Ye ek **resume-worthy project** ban sakta hai:  
+  *“Performed comparative packet analysis using Wireshark. Demonstrated how unencrypted FTP traffic exposes credentials, while SSH traffic remains secure due to encryption.”*  
+
+👉 Agar tum chaho toh main tumhare liye ek **diagram/flowchart** bana sakta ho jo visually dikhaye:  
+**User → Network → Wireshark Capture → FTP (clear text) vs SSH (encrypted)**.  
+
+Kya tumhe wo diagram chahiye?
+
+
