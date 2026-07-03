@@ -3,7 +3,7 @@ IDOR Vulnerability Found – No Login Required Today an interesting vulnerabilit
 
  No authentication required 
  No access control implemented 
-📸 Screenshot attached (blurred for privacy)
+📸 Screenshot attached 
 
 What did you learn? 👀 
 Web applications require not just authentication but proper authorization checks as well. If the server blindly accepts user IDs, any attacker can access other users' data - even without logging in.
